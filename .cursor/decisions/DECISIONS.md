@@ -159,3 +159,14 @@
 - Browser override for app: `(google-antigravity.override { browserPkg = pkgs.brave; })` to avoid default Google Chrome pull-in.
 - Cursor workflow ported as Antigravity plugin at `dotfiles/antigravity/plugins/cursor-workflow/` with global skills and rules.
 - Home Manager activation keeps live symlink `~/.gemini/config/plugins/cursor-workflow` -> `/home/oliver/Nixos/dotfiles/antigravity/plugins/cursor-workflow` so transfer persists through Nix rebuilds.
+
+## iOS sideloading (2026-11-28)
+
+- **Pick:** `iloader` (nixpkgs, already in `home.nix`) → install **SideStore** once over USB; refresh untethered via LocalDevVPN.
+- **Why:** OSS (iloader MIT / SideStore AGPL); Linux-native; LocalDevVPN is on-device only (no traffic routing/tracking); no permanent PC tether; uses *your* cert, not third-party enterprise certs.
+- **Rejected:** AltStore Classic (PC tether), Sideloadly (closed / weak Linux fit), Feather (needs $99 Apple Developer .p12), TrollStore (dead on iOS ≥17.0.1), Scarlet/enterprise-cert stores (revocation + malware risk).
+- **Privacy hardening:** dedicated throwaway Apple ID (not primary); official Anisette v3 or self-hosted; never share pairing file/password; only install IPAs you trust.
+- **System deps already present:** `services.usbmuxd.enable` in `modules/common.nix`; `libimobiledevice` + `ideviceinstaller` in `home.packages`.
+
+- **Anisette DNS:** O2 resolver returns captive-portal IP for `ani.iloader.app` (`*.o2.cz` cert). Pin via `networking.hosts."104.21.65.101" = [ "ani.iloader.app" ]` in `modules/common.nix`. Prefer UI server **Jkcoxson** (`mac-ani.jkcoxson.com`); prefs key `anisetteServer3-1`.
+- **iloader 2.4.2 2FA bug:** `secondaryAuth` hardcoded to SMS → no device-code prompt; SMS often 403. No fixed release yet (#1203).
