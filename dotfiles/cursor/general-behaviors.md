@@ -32,3 +32,6 @@
 - Symptom: stub-ld / “NixOS cannot run dynamically linked executables”.
 - Prefer `programs.nix-ld.enable = true` (system) + re-login; interim: `steam-run <bin>` or a PATH wrapper that never writes through a symlink onto the ELF.
 
+## Antigravity customizations
+- Keep Antigravity global workflow skills/rules in `Nixos/dotfiles/antigravity/plugins/cursor-workflow`; expose them via Home Manager activation symlink at `~/.gemini/config/plugins/cursor-workflow` so updates transfer through Nix rebuilds.
+

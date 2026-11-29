@@ -1,0 +1,6 @@
+{
+  "name": "cursor-workflow",
+  "displayName": "Cursor Workflow",
+  "version": "1.0.0",
+  "description": "Cursor workflow port for Antigravity: rules, decisions, and reusable skills."
+}

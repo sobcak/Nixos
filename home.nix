@@ -551,4 +551,11 @@ in
       echo '@import "themes/void"' > "${config.home.homeDirectory}/.config/rofi/current-theme.rasi"
     fi
   '';
+
+  # Keep Antigravity customizations writable from the NixOS repo, not /nix/store.
+  home.activation.antigravityCursorWorkflow = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    mkdir -p "${config.home.homeDirectory}/.gemini/config/plugins"
+    ln -sfn "/home/oliver/Nixos/dotfiles/antigravity/plugins/cursor-workflow" \
+      "${config.home.homeDirectory}/.gemini/config/plugins/cursor-workflow"
+  '';
 }

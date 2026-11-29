@@ -157,3 +157,5 @@
 - Overlay enabled globally in `modules/common.nix`: `nixpkgs.overlays = [ inputs.antigravity-nix.overlays.default ];`.
 - Installed in `home.nix` via `home.packages`: `google-antigravity-cli` (`agy`) and `google-antigravity` (base app, not IDE).
 - Browser override for app: `(google-antigravity.override { browserPkg = pkgs.brave; })` to avoid default Google Chrome pull-in.
+- Cursor workflow ported as Antigravity plugin at `dotfiles/antigravity/plugins/cursor-workflow/` with global skills and rules.
+- Home Manager activation keeps live symlink `~/.gemini/config/plugins/cursor-workflow` -> `/home/oliver/Nixos/dotfiles/antigravity/plugins/cursor-workflow` so transfer persists through Nix rebuilds.
