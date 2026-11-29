@@ -50,6 +50,7 @@
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
+  nixpkgs.overlays = [ inputs.antigravity-nix.overlays.default ];
 
   # List services that you want to enable:
   programs.niri.enable = true;

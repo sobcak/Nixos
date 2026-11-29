@@ -150,3 +150,10 @@
 - Package: `qbittorrent` in `home.packages` (`home.nix`).
 - Chose official qBittorrent over Transmission (peers/DHT bypass proxy), Tribler (no stronger anonymity; no encryption), and Enhanced Edition (third-party fork; prefer upstream for trust).
 - Privacy still needs VPN or SOCKS5 with peer+tracker proxy + “Disable connections not supported by proxies” + Anonymous Mode.
+
+## Google Antigravity (2026-11-29)
+
+- Flake input: `antigravity-nix` (`github:jacopone/antigravity-nix`) in `flake.nix`.
+- Overlay enabled globally in `modules/common.nix`: `nixpkgs.overlays = [ inputs.antigravity-nix.overlays.default ];`.
+- Installed in `home.nix` via `home.packages`: `google-antigravity-cli` (`agy`) and `google-antigravity` (base app, not IDE).
+- Browser override for app: `(google-antigravity.override { browserPkg = pkgs.brave; })` to avoid default Google Chrome pull-in.

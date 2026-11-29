@@ -100,6 +100,10 @@ in
     killall
     signal-desktop
     brave
+    google-antigravity-cli
+    (google-antigravity.override {
+      browserPkg = pkgs.brave;
+    })
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.grok-bot.packages.${pkgs.stdenv.hostPlatform.system}.default
   ] ++ (import ./niri-dependencies.nix { inherit pkgs; });
