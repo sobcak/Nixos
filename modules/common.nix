@@ -14,6 +14,10 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
+  # O2 DNS returns a captive-portal IP for ani.iloader.app (*.o2.cz cert →
+  # iloader "builder error" / get_headers failures). Pin the real Cloudflare edge.
+  networking.hosts."104.21.65.101" = [ "ani.iloader.app" ];
+
   # Set your time zone.
   time.timeZone = "Europe/Prague";
 
