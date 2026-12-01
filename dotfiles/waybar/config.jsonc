@@ -15,11 +15,17 @@
     "battery",
     "backlight",
     "wireplumber",
+    "custom/displays",
     "custom/printer",
     "clock",
     "clock#simpleclock",
     "tray"
   ],
+  "custom/displays": {
+    "format": "󰍹",
+    "tooltip-format": "Displays",
+    "on-click": "nwg-displays"
+  },
   "custom/printer": {
     "format": "",
     "tooltip-format": "Printers",

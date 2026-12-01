@@ -170,3 +170,10 @@
 
 - **Anisette DNS:** O2 resolver returns captive-portal IP for `ani.iloader.app` (`*.o2.cz` cert). Pin via `networking.hosts."104.21.65.101" = [ "ani.iloader.app" ]` in `modules/common.nix`. Prefer UI server **Jkcoxson** (`mac-ani.jkcoxson.com`); prefs key `anisetteServer3-1`.
 - **iloader 2.4.2 2FA bug:** `secondaryAuth` hardcoded to SMS → no device-code prompt; SMS often 403. No fixed release yet (#1203).
+
+## Display control center (`nwg-displays`) (2026-11-30)
+
+- **Package:** `nwg-displays` (0.5.0) in `niri-dependencies.nix` — GTK3 (inherits Void GTK theme) with native Niri support.
+- **Niri integration:** `include optional=true "monitor.kdl"` in `dotfiles/niri/config.kdl` placed **before** fallback `output` blocks, and static desktop `output` blocks removed. Niri does not merge duplicate `output` blocks (and make/model/serial blocks shadow connector-name blocks written by `nwg-displays`). `nwg-displays` 0.5.0 matches the include and only writes the mutable `~/.config/niri/monitor.kdl` (no `EROFS`).
+- **Canvas pitfall:** `nwg-displays` places monitor widgets in `Gtk.Fixed` at `(x * scale, y * scale)`; negative coordinates (like `y=-1440`) draw monitors off-screen above the canvas. Keep output coordinates non-negative (`x >= 0`, `y >= 0`).
+- **Waybar:** `custom/displays` (`󰍹`) next to `custom/printer` in `dotfiles/waybar/config.jsonc` launches `nwg-displays`.

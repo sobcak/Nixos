@@ -37,8 +37,9 @@ with pkgs; [
   # Startup shell bits
   fastfetch
 
-  # Waybar / Qt theming
+  # Waybar / Qt theming / GUI controls
   pavucontrol
+  nwg-displays
   libsForQt5.qt5ct
   kdePackages.qt6ct
 ]
