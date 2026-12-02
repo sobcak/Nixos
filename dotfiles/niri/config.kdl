@@ -26,11 +26,18 @@ prefer-no-csd
 // Keep positions non-negative (x>=0, y>=0) so nwg-displays' Gtk.Fixed canvas renders them.
 include optional=true "monitor.kdl"
 
-// Laptop fallback when monitor.kdl has not been generated yet.
+// Fallbacks when monitor.kdl has not been generated yet (first-match wins, so monitor.kdl overrides these).
 output "eDP-1" {
     mode "1920x1200@60.00"
     scale 1.25
     position x=0 y=0
+}
+
+output "DP-1" {
+    mode "2560x1440@144.001"
+    scale 1.0
+    position x=0 y=0
+    focus-at-startup
 }
 
 
@@ -58,6 +65,7 @@ window-rule {
 
 window-rule {
     match app-id="startup-kitty"
+    open-on-output "DP-1"
     default-column-width { proportion 0.6; }
 }
 
@@ -80,6 +88,8 @@ spawn-at-startup "sunsetr"
 spawn-at-startup "swaync"
 spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
 spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
+// nwg-displays omits focus-at-startup when rewriting monitor.kdl; keep DP-1 focused at startup (no-op on laptop).
+spawn-at-startup "niri" "msg" "action" "focus-monitor" "DP-1"
 spawn-at-startup "kitty" "--class" "startup-kitty" "-e" "fish" "-c" "fastfetch; exec fish"
 
 // __CURSOR_SIZE__ is substituted per-host in home.nix (desktop vs thinkpad DPI).
