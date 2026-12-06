@@ -13,6 +13,7 @@
       url = "github:jordangarrison/grok-bot-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    sonora.url = "github:sonorahq/sonora/stable";
     # Upstream PR #80 flake; github: URL drops nested submodules — use git+submodules=1.
     xrlinuxdriver.url = "git+https://github.com/shymega/XRLinuxDriver?ref=shymega/nix-flake-support&submodules=1";
     # Native Wallpaper Engine runtime for Wayland (layer-shell / niri).

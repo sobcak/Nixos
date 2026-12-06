@@ -150,7 +150,11 @@
   programs.fish.enable = true;
   users.users.oliver.shell = pkgs.fish;
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    extra-substituters = [ "https://sonora.cachix.org" ];
+    extra-trusted-public-keys = [ "sonora.cachix.org-1:qbPeDsvZPbwUWHpQS5Oe0bjz5oHAVscHem+MCzwrc9Q=" ];
+  };
 
   security.rtkit.enable = true;
   services.pulseaudio.enable = false;
