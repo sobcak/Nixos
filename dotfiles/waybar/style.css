@@ -37,8 +37,12 @@ window#waybar {
 #custom-power,
 #custom-spotify,
 #custom-notification,
+#custom-nightlight,
 #custom-displays,
 #custom-printer,
+#custom-media,
+#custom-media-prev,
+#custom-media-next,
 #cpu,
 #tray,
 #memory,
@@ -52,8 +56,21 @@ window#waybar {
   color: #c5c8c6;
 }
 
+#custom-media-prev,
+#custom-media-next {
+  padding: 0 4px;
+}
+
+#custom-media-prev:hover,
+#custom-media-next:hover,
+#custom-media:hover {
+  color: #ffffff;
+}
+
 #wireplumber.muted,
-#mpris.paused {
+#mpris.paused,
+#custom-media.paused,
+#custom-nightlight.off {
   color: #555555;
 }
 
@@ -61,4 +78,28 @@ tooltip {
   background-color: #000000;
   border: 1px solid #555555;
   color: #c5c8c6;
+}
+
+menu {
+  background-color: #000000;
+  border: 1px solid #555555;
+  color: #c5c8c6;
+  padding: 4px 0;
+}
+
+menuitem {
+  padding: 4px 12px;
+  background-color: transparent;
+  color: #c5c8c6;
+}
+
+menuitem:hover {
+  background-color: #1c1c1c;
+  color: #ffffff;
+}
+
+separator {
+  background-color: #333333;
+  min-height: 1px;
+  margin: 4px 8px;
 }

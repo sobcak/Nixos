@@ -113,6 +113,7 @@ environment {
     XDG_SESSION_DESKTOP "niri"
     DISPLAY ":0"
     ELECTRON_OZONE_PLATFORM_HINT "auto"
+    _JAVA_AWT_WM_NONREPARENTING "1"
 }
 
 binds {
@@ -131,6 +132,7 @@ binds {
     Mod+L { spawn "hyprlock"; }
     Mod+B { spawn "zen"; }
     Mod+N { spawn "swaync-client" "-t" "-sw"; } // Fixed conflict
+    Mod+P { spawn-sh "~/.config/waybar/media.sh rofi"; }
     Mod+C { center-visible-columns; }
     Mod+O { open-overview; }
     //Mod+Shift+C { spawn-sh "cliphist list | rofi -dmenu | cliphist decode | wl-copy"; }
@@ -151,8 +153,8 @@ binds {
     Mod+Right { focus-column-or-monitor-right; }
     Mod+Up { focus-window-or-workspace-up; }
     Mod+Down { focus-window-or-workspace-down; }
-    Mod+Shift+Left { move-column-left; }
-    Mod+Shift+Right { move-column-right; }
+    Mod+Shift+Left { move-column-left-or-to-monitor-left; }
+    Mod+Shift+Right { move-column-right-or-to-monitor-right; }
     Mod+Shift+Up { move-window-up-or-to-workspace-up; }
     Mod+Shift+Down { move-window-down-or-to-workspace-down; }
 

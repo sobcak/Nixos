@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkMenu" id="menu">
+    <child>
+      <object class="GtkMenuItem" id="toggle">
+        <property name="label">󰐎  Play / Pause</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="next">
+        <property name="label">󰒭  Next Track</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="prev">
+        <property name="label">󰒮  Previous Track</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="stop">
+        <property name="label">󰓛  Stop</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkSeparatorMenuItem" id="sep1"/>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="switch">
+        <property name="label">󰓃  Switch Player</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="mixer">
+        <property name="label">󰝚  Audio Mixer</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="cava">
+        <property name="label">󰐌  Visualizer (cava)</property>
+      </object>
+    </child>
+  </object>
+</interface>

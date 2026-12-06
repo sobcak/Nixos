@@ -68,9 +68,12 @@ in
     nmap
     metasploit
     wifite2
+    exercism
+    file
+    rea
     tcpdump
     aircrack-ng
-    ghidra
+    ghidra-bin
     theharvester
     protontricks
     # Both ship bin/ld.gold; gcc-wrapper is already priority 10, so hiPrio gcc wins
@@ -115,6 +118,7 @@ in
     LIBVIRT_DEFAULT_URI = "qemu:///system";
     OLLAMA_MODELS = "${config.home.homeDirectory}/.ollama_models";
     PYTHON_KEYRING_BACKEND = "keyring.backends.null.Keyring";
+    _JAVA_AWT_WM_NONREPARENTING = "1";
   };
 
   home.sessionPath = [
@@ -427,6 +431,16 @@ in
     "niri/config.kdl".text = withCursorSize ./dotfiles/niri/config.kdl;
     "waybar/config.jsonc".source = ./dotfiles/waybar/config.jsonc;
     "waybar/style.css".source = ./dotfiles/waybar/style.css;
+    "waybar/nightlight.sh" = {
+      source = ./dotfiles/waybar/nightlight.sh;
+      executable = true;
+    };
+    "waybar/nightlight_menu.xml".source = ./dotfiles/waybar/nightlight_menu.xml;
+    "waybar/media.sh" = {
+      source = ./dotfiles/waybar/media.sh;
+      executable = true;
+    };
+    "waybar/media_menu.xml".source = ./dotfiles/waybar/media_menu.xml;
 
     "kitty/kitty.conf".source = ./dotfiles/kitty/kitty.conf;
     "kitty/themes" = {
@@ -440,6 +454,8 @@ in
     };
     "hypr/hyprlock.conf".source = ./dotfiles/hypr/hyprlock.conf;
     "sunsetr/sunsetr.toml".source = ./dotfiles/sunsetr/sunsetr.toml;
+    "sunsetr/presets/day/sunsetr.toml".source = ./dotfiles/sunsetr/presets/day/sunsetr.toml;
+    "sunsetr/presets/night/sunsetr.toml".source = ./dotfiles/sunsetr/presets/night/sunsetr.toml;
     "fastfetch/config.jsonc".source = ./dotfiles/fastfetch/config.jsonc;
     "swaync/style.css".source = ./dotfiles/swaync/style.css;
     "btop/btop.conf".source = ./dotfiles/btop/btop.conf;

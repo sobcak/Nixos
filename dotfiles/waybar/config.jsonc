@@ -8,19 +8,34 @@
   "passthrough": false,
   "fixed-center": true,
   "modules-left": ["niri/workspaces", "niri/window"],
-  "modules-center": ["mpris"],
+  "modules-center": ["custom/media-prev", "custom/media", "custom/media-next"],
   "modules-right": [
     "cpu",
     "memory",
     "battery",
     "backlight",
     "wireplumber",
+    "custom/nightlight",
     "custom/displays",
     "custom/printer",
     "clock",
     "clock#simpleclock",
     "tray"
   ],
+  "custom/nightlight": {
+    "exec": "~/.config/waybar/nightlight.sh status",
+    "return-type": "json",
+    "interval": 30,
+    "signal": 8,
+    "menu": "on-click",
+    "menu-file": "~/.config/waybar/nightlight_menu.xml",
+    "menu-actions": {
+      "night": "~/.config/waybar/nightlight.sh set night",
+      "day": "~/.config/waybar/nightlight.sh set day",
+      "auto": "~/.config/waybar/nightlight.sh set default"
+    },
+    "on-click-right": "~/.config/waybar/nightlight.sh toggle"
+  },
   "custom/displays": {
     "format": "󰍹",
     "tooltip-format": "Displays",
@@ -31,17 +46,40 @@
     "tooltip-format": "Printers",
     "on-click": "system-config-printer"
   },
-  "mpris": {
-    "player": "spotify",
-    "dynamic-order": ["artist", "title"],
-    "format": "{player_icon} {dynamic}",
-    "format-paused": "{status_icon} <i>{dynamic}</i>",
-    "status-icons": {
-      "paused": ""
-    },
-    "player-icons": {
-      "default": ""
+  "custom/media-prev": {
+    "exec": "~/.config/waybar/media.sh prev-btn",
+    "return-type": "json",
+    "interval": 2,
+    "signal": 9,
+    "on-click": "~/.config/waybar/media.sh prev"
+  },
+  "custom/media": {
+    "exec": "~/.config/waybar/media.sh status",
+    "return-type": "json",
+    "interval": 2,
+    "signal": 9,
+    "on-click": "~/.config/waybar/media.sh toggle",
+    "on-click-middle": "~/.config/waybar/media.sh next-player",
+    "on-scroll-up": "~/.config/waybar/media.sh seek-fwd",
+    "on-scroll-down": "~/.config/waybar/media.sh seek-back",
+    "menu": "on-click-right",
+    "menu-file": "~/.config/waybar/media_menu.xml",
+    "menu-actions": {
+      "toggle": "~/.config/waybar/media.sh toggle",
+      "next": "~/.config/waybar/media.sh next",
+      "prev": "~/.config/waybar/media.sh prev",
+      "stop": "~/.config/waybar/media.sh stop",
+      "switch": "~/.config/waybar/media.sh next-player",
+      "mixer": "pavucontrol",
+      "cava": "kitty --class cava-float -e cava"
     }
+  },
+  "custom/media-next": {
+    "exec": "~/.config/waybar/media.sh next-btn",
+    "return-type": "json",
+    "interval": 2,
+    "signal": 9,
+    "on-click": "~/.config/waybar/media.sh next"
   },
   "niri/workspaces": {
     "on-click": "activate",

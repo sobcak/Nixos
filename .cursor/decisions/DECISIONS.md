@@ -178,3 +178,14 @@
 - **Canvas pitfall:** `nwg-displays` places monitor widgets in `Gtk.Fixed` at `(x * scale, y * scale)`; negative coordinates (like `y=-1440`) draw monitors off-screen above the canvas. Keep output coordinates non-negative (`x >= 0`, `y >= 0`).
 - **Default monitor (`DP-1` Philips 32M2C5501):** `nwg-displays` 0.5.0 does not emit `focus-at-startup` for Niri (its `Primary` checkbox is MangoWM-only). Keep `DP-1` at `x=0 y=0` (makes it XWayland RandR primary `+*DP-1` automatically), add `focus-at-startup` in `~/.config/niri/monitor.kdl` + fallback `output "DP-1"` after `include optional=true "monitor.kdl"`, plus `spawn-at-startup "niri" "msg" "action" "focus-monitor" "DP-1"` and `open-on-output "DP-1"` on `startup-kitty` so `DP-1` stays the default even if `nwg-displays` rewrites `monitor.kdl`.
 - **Waybar:** `custom/displays` (`󰍹`) next to `custom/printer` in `dotfiles/waybar/config.jsonc` launches `nwg-displays`.
+
+## Night Light toggle in Waybar (2026-12-02)
+
+- **Mechanism:** `sunsetr` presets (`dotfiles/sunsetr/presets/{day,night}/sunsetr.toml`) alongside base geo schedule (`default` in `dotfiles/sunsetr/sunsetr.toml`), keeping `sunsetr` running for smooth transitions and continuous status (`off` is a reserved preset name in `sunsetr`).
+- **Waybar module:** `custom/nightlight` next to `custom/displays` in `dotfiles/waybar/config.jsonc` using Waybar's native GTK menu (`menu-file`: `dotfiles/waybar/nightlight_menu.xml`, styled in Void `menu`/`menuitem` CSS) and `dotfiles/waybar/nightlight.sh` (`interval: 30`, `signal: 8` via `pkill -RTMIN+8 -x .waybar-wrapped`).
+- **UX:** Left-click opens the dropdown (`Night (3000K)`, `Off (Daylight)`, `Auto (Schedule)`); right-click quick-toggles `night` ↔ `day`. Icon `󰖔` (`#c5c8c6`) when on, `󰖙` (`#555555`) when off.
+
+## Media Control System in Waybar + Niri (2026-12-06)
+
+- **Mechanism:** `dotfiles/waybar/media.sh` (`playerctl` + `jq`, `interval: 2`, `signal: 9` via `pkill -RTMIN+9 -x .waybar-wrapped`) replaces the Spotify-only `mpris` module in `dotfiles/waybar/config.jsonc` (`modules-center`: `custom/media-prev`, `custom/media`, `custom/media-next`), supporting all MPRIS players (Cider, Sonora, Spotify, Firefox/Zen, mpv, etc.) with active-player prioritization and `$XDG_RUNTIME_DIR/waybar-media-player` pinning.
+- **UX & Aesthetic:** Void monochrome (`#c5c8c6` playing, `#555555` paused, `#ffffff` hover, `#000000` GTK menu with `1px solid #555555`). Left-click `custom/media` toggles play/pause, middle-click cycles players, scroll seeks `±5s`, right-click opens `dotfiles/waybar/media_menu.xml` (Play/Pause, Next, Prev, Stop, Switch Player, `pavucontrol`, `cava`). `Mod+P` in `dotfiles/niri/config.kdl` opens the Rofi media controller (`media.sh rofi`). Buttons auto-hide when no MPRIS player is active.
