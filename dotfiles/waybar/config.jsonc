@@ -2,26 +2,119 @@
   "layer": "bottom",
   "position": "top",
   "height": 40,
-  "spacing": 2,
+  "spacing": 0,
   "exclusive": true,
   "gtk-layer-shell": true,
   "passthrough": false,
   "fixed-center": true,
-  "modules-left": ["niri/workspaces", "niri/window"],
-  "modules-center": ["custom/media-prev", "custom/media", "custom/media-next"],
-  "modules-right": [
-    "cpu",
-    "memory",
-    "battery",
-    "backlight",
-    "wireplumber",
-    "custom/nightlight",
-    "custom/displays",
-    "custom/printer",
-    "clock",
-    "clock#simpleclock",
-    "tray"
+  "modules-left": [
+    "niri/workspaces",
+    "niri/window"
   ],
+  "modules-center": [
+    "custom/media-prev",
+    "custom/media",
+    "custom/media-next"
+  ],
+  "modules-right": [
+    "privacy",
+    "group/stats",
+    "group/net",
+    "group/hw",
+    "group/tools",
+    "group/time",
+    "tray",
+    "custom/notification"
+  ],
+  "group/stats": {
+    "orientation": "horizontal",
+    "modules": [
+      "cpu",
+      "memory"
+    ]
+  },
+  "group/net": {
+    "orientation": "horizontal",
+    "modules": [
+      "network",
+      "custom/nordvpn"
+    ]
+  },
+  "group/hw": {
+    "orientation": "horizontal",
+    "modules": [
+      "battery",
+      "backlight",
+      "wireplumber"
+    ]
+  },
+  "group/tools": {
+    "orientation": "horizontal",
+    "modules": [
+      "custom/nightlight",
+      "custom/displays",
+      "custom/printer"
+    ]
+  },
+  "group/time": {
+    "orientation": "horizontal",
+    "modules": [
+      "clock",
+      "clock#simpleclock"
+    ]
+  },
+  "privacy": {
+    "icon-spacing": 6,
+    "icon-size": 14,
+    "transition-duration": 250,
+    "modules": [
+      {
+        "type": "screenshare",
+        "tooltip": true,
+        "tooltip-icon-size": 16
+      },
+      {
+        "type": "audio-in",
+        "tooltip": true,
+        "tooltip-icon-size": 16
+      }
+    ]
+  },
+  "network": {
+    "format-wifi": "{icon}",
+    "format-ethernet": "󰈀",
+    "format-linked": "󰈀",
+    "format-disconnected": "󰤭",
+    "format-icons": [
+      "󰤯",
+      "󰤟",
+      "󰤢",
+      "󰤥",
+      "󰤨"
+    ],
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ifname}: {ipaddr}/{cidr}\n↑ {bandwidthUpBytes}  ↓ {bandwidthDownBytes}",
+    "tooltip-format-ethernet": "{ifname}: {ipaddr}/{cidr}\n↑ {bandwidthUpBytes}  ↓ {bandwidthDownBytes}",
+    "tooltip-format-disconnected": "Disconnected",
+    "on-click": "kitty --class nmtui-float -e nmtui"
+  },
+  "custom/nordvpn": {
+    "exec": "~/.config/waybar/nordvpn.sh status",
+    "return-type": "json",
+    "interval": 15,
+    "signal": 10,
+    "escape": true,
+    "on-click": "~/.config/waybar/nordvpn.sh rofi",
+    "on-click-middle": "~/.config/waybar/nordvpn.sh toggle",
+    "menu": "on-click-right",
+    "menu-file": "~/.config/waybar/nordvpn_menu.xml",
+    "menu-actions": {
+      "countries": "~/.config/waybar/nordvpn.sh countries",
+      "connect": "~/.config/waybar/nordvpn.sh connect",
+      "disconnect": "~/.config/waybar/nordvpn.sh disconnect",
+      "pause15": "~/.config/waybar/nordvpn.sh pause 15m",
+      "pause60": "~/.config/waybar/nordvpn.sh pause 60m"
+    }
+  },
   "custom/nightlight": {
     "exec": "~/.config/waybar/nightlight.sh status",
     "return-type": "json",
@@ -46,18 +139,39 @@
     "tooltip-format": "Printers",
     "on-click": "system-config-printer"
   },
+  "custom/notification": {
+    "tooltip": false,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "󰂚",
+      "none": "󰂜",
+      "dnd-notification": "󰂛",
+      "dnd-none": "󰂛",
+      "inhibited-notification": "󰂚",
+      "inhibited-none": "󰂜",
+      "dnd-inhibited-notification": "󰂛",
+      "dnd-inhibited-none": "󰂛"
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
   "custom/media-prev": {
     "exec": "~/.config/waybar/media.sh prev-btn",
     "return-type": "json",
-    "interval": 2,
+    "interval": 5,
     "signal": 9,
     "on-click": "~/.config/waybar/media.sh prev"
   },
   "custom/media": {
     "exec": "~/.config/waybar/media.sh status",
     "return-type": "json",
-    "interval": 2,
+    "interval": 3,
     "signal": 9,
+    "escape": true,
     "on-click": "~/.config/waybar/media.sh toggle",
     "on-click-middle": "~/.config/waybar/media.sh next-player",
     "on-scroll-up": "~/.config/waybar/media.sh seek-fwd",
@@ -77,72 +191,101 @@
   "custom/media-next": {
     "exec": "~/.config/waybar/media.sh next-btn",
     "return-type": "json",
-    "interval": 2,
+    "interval": 5,
     "signal": 9,
     "on-click": "~/.config/waybar/media.sh next"
   },
   "niri/workspaces": {
     "on-click": "activate",
     "format": "{index}",
-    "all-outputs": true,
+    "all-outputs": false,
     "disable-scroll": false,
     "active-only": false
   },
   "niri/window": {
     "format": "{title}",
-    "max-length": 60,
-    "rewrite": {
-      "(.*)": "$1"
-    }
+    "max-length": 50,
+    "separate-outputs": true
   },
   "tray": {
     "show-passive-items": true,
-    "spacing": 10
+    "spacing": 8
   },
   "clock#simpleclock": {
     "tooltip": false,
-    "format": " {:%H:%M}"
+    "format": "󰥔 {:%H:%M}"
   },
   "clock": {
-    "format": " {:L%a %d %b}",
+    "format": "󰃭 {:L%a %d %b}",
     "calendar": {
       "format": {
-        "days": "<span weight='normal'>{}</span>",
-        "months": "<span color='#cdd6f4'><b>{}</b></span>",
-        "today": "<span color='#f38ba8' weight='700'><u>{}</u></span>",
-        "weekdays": "<span color='#f9e2af'><b>{}</b></span>",
-        "weeks": "<span color='#a6e3a1'><b>W{}</b></span>"
+        "days": "<span color='#c5c8c6' weight='normal'>{}</span>",
+        "months": "<span color='#ffffff'><b>{}</b></span>",
+        "today": "<span color='#ff0000' weight='700'><u>{}</u></span>",
+        "weekdays": "<span color='#ffffff'><b>{}</b></span>",
+        "weeks": "<span color='#555555'><b>W{}</b></span>"
       },
       "mode": "month",
       "mode-mon-col": 1,
       "on-scroll": 1
     },
-    "tooltip-format": "<span color='#cdd6f4' font='Lexend 16'><tt><small>{calendar}</small></tt></span>"
+    "tooltip-format": "<tt><small>{calendar}</small></tt>"
   },
   "cpu": {
-    "format": " {usage}%",
+    "format": "󰻠 {usage}%",
     "tooltip": true,
-    "interval": 2
+    "interval": 2,
+    "states": {
+      "warning": 80,
+      "critical": 95
+    },
+    "on-click": "kitty -e btop"
   },
   "memory": {
-    "format": " {used:0.1f}Gi"
+    "format": " {used:0.1f}G",
+    "states": {
+      "warning": 80,
+      "critical": 95
+    },
+    "on-click": "kitty -e btop"
   },
   "battery": {
-    "format": "{capacity}% {icon}",
-    "format-charging": "{capacity}% ",
-    "format-plugged": "{capacity}% ",
-    "format-icons": ["", "", "", "", ""]
+    "states": {
+      "warning": 25,
+      "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
+    "format-icons": [
+      "󰁺",
+      "󰁼",
+      "󰁾",
+      "󰂀",
+      "󰁹"
+    ]
   },
   "backlight": {
-    "device": "amdgpu_bl1",
-    "format": "{percent}% {icon}",
-    "format-icons": ["", ""]
+    "format": "{icon} {percent}%",
+    "format-icons": [
+      "󰃞",
+      "󰃟",
+      "󰃠"
+    ],
+    "tooltip-format": "Brightness: {percent}%",
+    "on-scroll-up": "brightnessctl set +5%",
+    "on-scroll-down": "brightnessctl set 5%-"
   },
   "wireplumber": {
     "format": "{icon} {volume}%",
-    "format-muted": "  muted",
-    "format-icons": [" ", " ", " "],
+    "format-muted": "󰝟 muted",
+    "format-icons": [
+      "󰕿",
+      "󰖀",
+      "󰕾"
+    ],
     "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
     "on-click-right": "pavucontrol",
     "max-volume": 150,
     "scroll-step": 5

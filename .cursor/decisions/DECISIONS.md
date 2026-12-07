@@ -189,3 +189,11 @@
 
 - **Mechanism:** `dotfiles/waybar/media.sh` (`playerctl` + `jq`, `interval: 2`, `signal: 9` via `pkill -RTMIN+9 -x .waybar-wrapped`) replaces the Spotify-only `mpris` module in `dotfiles/waybar/config.jsonc` (`modules-center`: `custom/media-prev`, `custom/media`, `custom/media-next`), supporting all MPRIS players (Cider, Sonora, Spotify, Firefox/Zen, mpv, etc.) with active-player prioritization and `$XDG_RUNTIME_DIR/waybar-media-player` pinning.
 - **UX & Aesthetic:** Void monochrome (`#c5c8c6` playing, `#555555` paused, `#ffffff` hover, `#000000` GTK menu with `1px solid #555555`). Left-click `custom/media` toggles play/pause, middle-click cycles players, scroll seeks `±5s`, right-click opens `dotfiles/waybar/media_menu.xml` (Play/Pause, Next, Prev, Stop, Switch Player, `pavucontrol`, `cava`). `Mod+P` in `dotfiles/niri/config.kdl` opens the Rofi media controller (`media.sh rofi`). Buttons auto-hide when no MPRIS player is active.
+
+## Waybar cleanup + NordVPN module (2026-12-07)
+
+- **NordVPN:** `custom/nordvpn` (`dotfiles/waybar/nordvpn.sh`, `signal: 10`) replaces the norduserd tray icon. Left-click = Rofi picker (searchable country/city/group — fixes the unscrollable, off-screen DBusMenu country submenu), right-click = GTK `nordvpn_menu.xml`, middle-click = toggle. NordVPN tray icon is turned off once with `nordvpn set tray off`, and a niri `spawn-at-startup` loop re-applies it on every login if it ever reverts.
+- **Rejected:** Waybar `bluetooth` module (worse than blueman tray applet — keep tray), `idle_inhibitor` (clutter), and `custom/power` shutdown menu.
+- **Layout:** right side uses Waybar groups `stats` / `net` / `hw` / `tools` / `time` with a `#222222` divider between them; icon-only tools and date/time get wider padding.
+- **Kept additions:** `privacy`, `network` (nmtui), `custom/notification` (swaync), cpu/memory/battery states, Void calendar colors, `menu arrow` CSS so long GTK menus get scroll arrows.
+- `rwaybar` alias → `systemctl --user restart waybar` (Waybar runs as a user unit started from niri).

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkMenu" id="menu">
+    <child>
+      <object class="GtkMenuItem" id="countries">
+        <property name="label">󰖂  Pick Country (Rofi)</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="connect">
+        <property name="label">󰐊  Quick Connect</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="disconnect">
+        <property name="label">󰓛  Disconnect</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkSeparatorMenuItem" id="sep1"/>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="pause15">
+        <property name="label">󰏤  Pause 15 min</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="pause60">
+        <property name="label">󰏤  Pause 1 hour</property>
+      </object>
+    </child>
+  </object>
+</interface>

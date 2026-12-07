@@ -33,13 +33,13 @@ window#waybar {
 
 #clock,
 #wireplumber,
-#custom-logo,
-#custom-power,
-#custom-spotify,
-#custom-notification,
+#network,
+#privacy,
+#custom-nordvpn,
 #custom-nightlight,
 #custom-displays,
 #custom-printer,
+#custom-notification,
 #custom-media,
 #custom-media-prev,
 #custom-media-next,
@@ -48,9 +48,8 @@ window#waybar {
 #memory,
 #battery,
 #backlight,
-#window,
-#mpris {
-  padding: 0 8px;
+#window {
+  padding: 0 5px;
   margin: 0;
   background-color: transparent;
   color: #c5c8c6;
@@ -61,6 +60,53 @@ window#waybar {
   padding: 0 4px;
 }
 
+/* Right side: modules sit tight inside a group; groups are split by a gap + dim divider */
+#stats,
+#net,
+#hw,
+#tools,
+#time {
+  margin: 0 4px;
+  padding: 0 4px;
+  border-left: 1px solid #222222;
+}
+
+#stats {
+  border-left: none;
+}
+
+#tray {
+  margin-left: 4px;
+  padding: 0 8px;
+  border-left: 1px solid #222222;
+}
+
+/* Icon-only tools need more air than text modules */
+#custom-nightlight,
+#custom-displays,
+#custom-printer {
+  padding: 0 9px;
+}
+
+/* Clear split between date and time */
+#clock {
+  padding: 0 8px;
+}
+
+#custom-notification {
+  padding: 0 10px 0 6px;
+}
+
+#wireplumber:hover,
+#backlight:hover,
+#cpu:hover,
+#memory:hover,
+#network:hover,
+#custom-nordvpn:hover,
+#custom-nightlight:hover,
+#custom-displays:hover,
+#custom-printer:hover,
+#custom-notification:hover,
 #custom-media-prev:hover,
 #custom-media-next:hover,
 #custom-media:hover {
@@ -68,10 +114,31 @@ window#waybar {
 }
 
 #wireplumber.muted,
-#mpris.paused,
+#network.disconnected,
+#custom-nordvpn.disconnected,
 #custom-media.paused,
-#custom-nightlight.off {
+#custom-nightlight.off,
+#custom-notification.dnd-none,
+#custom-notification.dnd-inhibited-none {
   color: #555555;
+}
+
+#battery.warning,
+#cpu.warning,
+#memory.warning {
+  color: #ffffff;
+}
+
+#battery.critical,
+#cpu.critical,
+#memory.critical,
+#privacy,
+#privacy-item,
+#custom-notification.notification,
+#custom-notification.inhibited-notification,
+#custom-notification.dnd-notification,
+#custom-notification.dnd-inhibited-notification {
+  color: #ff0000;
 }
 
 tooltip {
@@ -85,6 +152,18 @@ menu {
   border: 1px solid #555555;
   color: #c5c8c6;
   padding: 4px 0;
+}
+
+menu arrow {
+  min-height: 16px;
+  min-width: 16px;
+  background-color: #000000;
+  color: #c5c8c6;
+}
+
+menu arrow:hover {
+  background-color: #1c1c1c;
+  color: #ffffff;
 }
 
 menuitem {

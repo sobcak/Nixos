@@ -339,7 +339,7 @@ in
       nord = "nordvpn";
       nords = "nordvpn status";
       fast = "fastfetch";
-      rwaybar = "killall waybar; and waybar &; disown";
+      rwaybar = "systemctl --user restart waybar";
       ipa = "ip address";
       pdf = "zathura";
       refresh = "/home/os/.bin/refresh.sh";
@@ -441,6 +441,11 @@ in
       executable = true;
     };
     "waybar/media_menu.xml".source = ./dotfiles/waybar/media_menu.xml;
+    "waybar/nordvpn.sh" = {
+      source = ./dotfiles/waybar/nordvpn.sh;
+      executable = true;
+    };
+    "waybar/nordvpn_menu.xml".source = ./dotfiles/waybar/nordvpn_menu.xml;
 
     "kitty/kitty.conf".source = ./dotfiles/kitty/kitty.conf;
     "kitty/themes" = {

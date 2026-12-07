@@ -85,6 +85,8 @@ spawn-at-startup "polkit-gnome-authentication-agent-1"
 spawn-at-startup "system-config-printer-applet"
 spawn-at-startup "xwayland-satellite"
 spawn-at-startup "sunsetr"
+// NordVPN lives in Waybar (custom/nordvpn); keep norduserd's tray icon off even if the daemon setting resets.
+spawn-at-startup "sh" "-c" "for i in 1 2 3 4 5 6 7 8 9 10; do nordvpn settings 2>/dev/null | grep -q 'Tray: disabled' && exit 0; nordvpn set tray off >/dev/null 2>&1; sleep 3; done"
 spawn-at-startup "swaync"
 spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
 spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
