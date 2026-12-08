@@ -210,3 +210,16 @@
 - **Trigger:** Niri shortcut `Mod+Shift+B` → `~/.config/niri/wallpaper.sh rofi` (`dotfiles/niri/wallpaper.sh`, wired in `home.nix`); intentionally kept off Waybar to avoid bar clutter.
 - **Compatibility:** Reads Steam Workshop `project.json` titles (`~/.local/share/Steam/steamapps/workshop/content/431960`), edits `[outputs.<name>]` in mutable `~/.config/we-layerd/config.toml` in-place preserving all `we-gui` `[wallpapers.*]`/`[playlists.*]`/`[profiles.*]` blocks, and applies live via `we-layerd switch --config ...`.
 - **Controls:** Switch focused monitor (or all monitors on multi-output), Random, Open `we-gui`, Pause/Resume (`we-layerd ctl`), Turn Off/On (`systemctl --user stop/start we-layerd.service`, falling back cleanly to `#000000` Void underlay).
+
+## Cross-device Git tracking policy (2026-12-08)
+
+- **Mandatory rule:** Keep **all** NixOS, Home Manager, desktop/WM, app styling, and dotfile configurations git-tracked inside `~/Nixos` (`flake.nix`, `home.nix`, `modules/`, `hosts/`, `dotfiles/`) and wired through Nix / Home Manager (`xdg.configFile` or `home.activation`) so every change transfers cleanly across devices (`olinux` and `olinux-desktop`).
+- **No untracked `~/.config` drift:** Never make one-off live edits in `~/.config` without backing them in `~/Nixos/dotfiles/` and verifying with `git status` / `git ls-files` that new files are tracked (not ignored or left outside the repo).
+- **Only exceptions:** Secrets/credentials, mutable runtime state (browser profiles/tabs/sessions, per-monitor `monitor.kdl`, `we-layerd` GUI state, active `current-theme.*` runtime copies), and large manual vendor `.deb` binaries (`vendor/**/*.deb`).
+
+## Kitty frosted blur + opacity matched to Zen Browser (2026-12-08)
+
+- **Goal:** Match Kitty's background opacity and Wayland frosted glass blur identically to Zen Browser (`rgba(0, 0, 0, 0.35)` + Niri native background blur).
+- **Kitty (`dotfiles/kitty/kitty.conf`, git-tracked via `xdg.configFile."kitty/kitty.conf"`):** `background_opacity 0.35` (over `#000000` Void ground = `rgba(0, 0, 0, 0.35)`), `background_blur 1`, and `dynamic_background_opacity yes`.
+- **Niri (`dotfiles/niri/config.kdl`, git-tracked via `xdg.configFile."niri/config.kdl"`):** Added `window-rule` matching `app-id=r#"^(startup-)?kitty$"#` (covers both normal `kitty` and `startup-kitty`) with `draw-border-with-background false` and `background-effect { blur true }` — identical compositor blur pipeline to Zen Browser.
+- **Zen sync (`dotfiles/zen/user.js`):** Added `mod.sameerasw_zen_light_tint = "2"` so Zen's `.browserStack > browser` stays strictly `transparent` across devices without adding an extra `0.1` tint over `0.35`.

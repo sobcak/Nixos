@@ -12,4 +12,5 @@ alwaysApply: false
 - Symlinks: `~/.cursor/{rules,skills,agents,hooks}` point at the dotfiles tree — edits there are intentional and versioned with NixOS.
 - Shell on NixOS: always use `required_permissions: ["all"]` for Shell (sandbox cannot exec system bash).
 - Scope: prefer smallest correct change to rules/skills/decisions; document structural choices in DECISIONS.md; never invent a conflicting `.cursor/decisions.md`.
+- Cross-device Git tracking: keep all NixOS, Home Manager, and dotfile configs git-tracked under `~/Nixos` (wired via `home.nix`/`modules/`/`hosts/`), never as untracked `~/.config` edits, so changes sync across devices.
 - Workspace: open `~/Nixos` or a single project — not `$HOME`.

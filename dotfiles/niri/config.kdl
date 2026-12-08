@@ -69,6 +69,15 @@ window-rule {
     default-column-width { proportion 0.6; }
 }
 
+// Kitty native Wayland transparency + frosted blur (matches Zen Browser)
+window-rule {
+    match app-id=r#"^(startup-)?kitty$"#
+    draw-border-with-background false
+    background-effect {
+        blur true
+    }
+}
+
 // Zen Browser native Wayland transparency + frosted blur (Transparent Zen mod)
 window-rule {
     match app-id=r#"^zen(-beta|-alpha|-twilight)?$"#

@@ -17,6 +17,7 @@ user_pref("zen.theme.gradient.show-custom-colors", true);
 // Override Zen's opaque default dark surface with a translucent Void glass tint
 user_pref("mod.sameerasw.zen_bg_color_enabled", true);
 user_pref("mod.sameerasw.zen_transparency_color", "rgba(0, 0, 0, 0.35)");
+user_pref("mod.sameerasw_zen_light_tint", "2");
 user_pref("mod.sameerasw.zen_transparent_sidebar_enabled", true);
 user_pref("mod.sameerasw.zen_transparent_glance_enabled", true);
 user_pref("mod.sameerasw.zen_tab_switch_anim", true);

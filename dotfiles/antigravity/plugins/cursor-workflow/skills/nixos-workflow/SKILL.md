@@ -20,6 +20,11 @@ description: >-
 
 ## Critical NixOS Rules
 
+0. **Everything git-tracked across devices (`olinux` + `olinux-desktop`)**:
+   - Every system, Home Manager, and dotfile configuration MUST live under `/home/oliver/Nixos/` (tracked by git, wired via `home.nix`, `modules/`, or `hosts/`) — never as untracked ad-hoc edits in `~/.config`.
+   - When adding new files under `dotfiles/` or `modules/`, verify they are not ignored and are tracked in git so changes sync across devices.
+   - Only exclude secrets, runtime session/profile data, per-output mutable state (`monitor.kdl`, `we-layerd/config.toml`, `current-theme.*`), and `vendor/**/*.deb`.
+
 1. **Where to add packages**:
    - User apps/CLI tools -> `home.packages` in `/home/oliver/Nixos/home.nix`.
    - System daemons/PAM/udev/session wrappers -> `/home/oliver/Nixos/modules/common.nix`.
