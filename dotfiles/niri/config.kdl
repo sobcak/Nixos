@@ -69,6 +69,15 @@ window-rule {
     default-column-width { proportion 0.6; }
 }
 
+// Zen Browser native Wayland transparency + frosted blur (Transparent Zen mod)
+window-rule {
+    match app-id=r#"^zen(-beta|-alpha|-twilight)?$"#
+    draw-border-with-background false
+    background-effect {
+        blur true
+    }
+}
+
 // Opacity Rules
 window-rule {
     match is-active=true
@@ -133,6 +142,7 @@ binds {
     Mod+Shift+F { maximize-column; }
     Mod+L { spawn "hyprlock"; }
     Mod+B { spawn "zen"; }
+    Mod+Shift+B { spawn-sh "~/.config/niri/wallpaper.sh rofi"; }
     Mod+N { spawn "swaync-client" "-t" "-sw"; } // Fixed conflict
     Mod+P { spawn-sh "~/.config/waybar/media.sh rofi"; }
     Mod+C { center-visible-columns; }

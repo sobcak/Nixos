@@ -429,6 +429,10 @@ in
   # Managed configs (edit under ./dotfiles/)
   xdg.configFile = {
     "niri/config.kdl".text = withCursorSize ./dotfiles/niri/config.kdl;
+    "niri/wallpaper.sh" = {
+      source = ./dotfiles/niri/wallpaper.sh;
+      executable = true;
+    };
     "waybar/config.jsonc".source = ./dotfiles/waybar/config.jsonc;
     "waybar/style.css".source = ./dotfiles/waybar/style.css;
     "waybar/nightlight.sh" = {
@@ -579,5 +583,30 @@ in
     mkdir -p "${config.home.homeDirectory}/.gemini/config/plugins"
     ln -sfn "/home/oliver/Nixos/dotfiles/antigravity/plugins/cursor-workflow" \
       "${config.home.homeDirectory}/.gemini/config/plugins/cursor-workflow"
+  '';
+
+  # Zen Browser styling only (never tracks profiles, tabs, or session data).
+  # Applies git-tracked user.js (transparency + mod prefs) and seeds zen-themes.json
+  # as a writable file on fresh profiles (avoiding EROFS in Zen's Mods UI).
+  home.activation.zenStyling = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    zen_root="${config.home.homeDirectory}/.config/zen"
+    if [ -f "$zen_root/profiles.ini" ]; then
+      ${pkgs.gawk}/bin/awk -F= '/^Path=/{print substr($0, 6)}' "$zen_root/profiles.ini" | while IFS= read -r rel; do
+        [ -n "$rel" ] || continue
+        case "$rel" in
+          /*) prof="$rel" ;;
+          *)  prof="$zen_root/$rel" ;;
+        esac
+        if [ -d "$prof" ]; then
+          ${pkgs.coreutils}/bin/ln -sfn "${./dotfiles/zen/user.js}" "$prof/user.js"
+          ${pkgs.coreutils}/bin/mkdir -p "$prof/chrome"
+          ${pkgs.coreutils}/bin/ln -sfn "${./dotfiles/zen/chrome/userChrome.css}" "$prof/chrome/userChrome.css"
+          if [ ! -e "$prof/zen-themes.json" ]; then
+            ${pkgs.coreutils}/bin/cp "${./dotfiles/zen/zen-themes.json}" "$prof/zen-themes.json"
+            ${pkgs.coreutils}/bin/chmod u+w "$prof/zen-themes.json"
+          fi
+        fi
+      done
+    fi
   '';
 }

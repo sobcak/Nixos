@@ -197,3 +197,16 @@
 - **Layout:** right side uses Waybar groups `stats` / `net` / `hw` / `tools` / `time` with a `#222222` divider between them; icon-only tools and date/time get wider padding.
 - **Kept additions:** `privacy`, `network` (nmtui), `custom/notification` (swaync), cpu/memory/battery states, Void calendar colors, `menu arrow` CSS so long GTK menus get scroll arrows.
 - `rwaybar` alias → `systemctl --user restart waybar` (Waybar runs as a user unit started from niri).
+
+## Zen Browser native transparency (2026-12-07)
+
+- **Scope (git-tracked styling only):** Tracked under `dotfiles/zen/` (`user.js` + `zen-themes.json`) and `dotfiles/niri/config.kdl`; never tracks profiles, tabs, bookmarks, or session state.
+- **Niri 26.04 compositor rule:** `match app-id=r#"^zen(-beta|-alpha|-twilight)?$"#` with `draw-border-with-background false` and native `background-effect { blur true }` (frosted glass, not whole-window opacity).
+- **Zen preferences (`dotfiles/zen/user.js`):** Symlinked into every profile listed in `~/.config/zen/profiles.ini` via `home.activation.zenStyling` (`zen.widget.linux.transparency`, `browser.tabs.allow_transparent_browser`, `zen.view.grey-out-inactive-windows = false`, plus Transparent Zen `mod.sameerasw.*` toggles).
+- **Zen Mods (`dotfiles/zen/zen-themes.json`):** Seeded as a writable file only when missing in a profile (avoids `EROFS` in Zen's Mods UI while carrying Transparent Zen + Better Find Bar to fresh hosts). Website transparency uses the **Zen Internet** extension (`sameerasw/zeninternet`).
+
+## Wallpaper switcher (`we-layerd` + `we-gui`) (2026-12-07)
+
+- **Trigger:** Niri shortcut `Mod+Shift+B` → `~/.config/niri/wallpaper.sh rofi` (`dotfiles/niri/wallpaper.sh`, wired in `home.nix`); intentionally kept off Waybar to avoid bar clutter.
+- **Compatibility:** Reads Steam Workshop `project.json` titles (`~/.local/share/Steam/steamapps/workshop/content/431960`), edits `[outputs.<name>]` in mutable `~/.config/we-layerd/config.toml` in-place preserving all `we-gui` `[wallpapers.*]`/`[playlists.*]`/`[profiles.*]` blocks, and applies live via `we-layerd switch --config ...`.
+- **Controls:** Switch focused monitor (or all monitors on multi-output), Random, Open `we-gui`, Pause/Resume (`we-layerd ctl`), Turn Off/On (`systemctl --user stop/start we-layerd.service`, falling back cleanly to `#000000` Void underlay).

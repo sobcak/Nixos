@@ -1,0 +1,30 @@
+/* Git-tracked Zen Browser Linux transparency fix (~/Nixos/dotfiles/zen/chrome/userChrome.css)
+ * Clears opaque toolbar/window surface variables left by Linux dark/GTK themes so
+ * Niri's native background blur shows through.
+ */
+:root {
+  --zen-themed-toolbar-bg-transparent: transparent !important;
+  --zen-main-browser-background-toolbar: rgba(0, 0, 0, 0.45) !important;
+}
+
+#main-window,
+#zen-main-app-wrapper,
+#tabbrowser-tabpanels,
+.browserContainer,
+.browserStack,
+browser[type="content"] {
+  background-color: transparent !important;
+}
+
+/* Compact mode floating sidebar + toolbar: frosted translucent glass instead of opaque block */
+#zen-main-app-wrapper[zen-compact-mode="true"] {
+  #titlebar::before,
+  #zen-toolbar-background,
+  #zen-toolbar-background::after,
+  .zen-toolbar-background,
+  .zen-toolbar-background::after {
+    background-color: rgba(0, 0, 0, 0.45) !important;
+    background-image: none !important;
+    backdrop-filter: blur(18px) !important;
+  }
+}
