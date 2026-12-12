@@ -391,8 +391,8 @@ in
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
-      # Dolphin (fixes prior dolphin.desktop → org.kde.dolphin.desktop)
-      "inode/directory" = [ "org.kde.dolphin.desktop" ];
+      # GNOME Files (Nautilus)
+      "inode/directory" = [ "org.gnome.Nautilus.desktop" ];
 
       # Existing browser / scheme handlers (migrated from mimeapps.list)
       "text/html" = [ "zen.desktop" ];

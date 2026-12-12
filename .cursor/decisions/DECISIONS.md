@@ -92,10 +92,10 @@
 - HDMI pause pitfall: HP output uses `default-column-width { proportion 1.0; }`, so a single tiled window fills the output and foreign-toplevel reports fullscreen → `rules.fullscreen = "pause"` freezes that wallpaper. Keep `fullscreen = "keep"` unless you want that.
 - HM activation: `alacrittyCurrentTheme` must put `pkgs.gawk` on PATH (system unit PATH has no awk). Packet Tracer `requireFile` deb lives in `~/Downloads/`; re-`nix-store --add-fixed sha256` if GC drops it.
 
-## File manager / MIME (2026-11-06)
+## File manager / MIME (2026-11-06, updated 2026-12-12)
 
-- Package: `kdePackages.dolphin` in `home.packages` (nautilus kept).
-- Defaults via Home Manager `xdg.mimeApps.enable` — `inode/directory` → `org.kde.dolphin.desktop` (not bare `dolphin.desktop`).
+- Package: `nautilus` (GNOME Files) in `home.packages` (`kdePackages.dolphin` removed earlier).
+- Defaults via Home Manager `xdg.mimeApps.enable` — `inode/directory` → `org.gnome.Nautilus.desktop` (switched from stale `org.kde.dolphin.desktop` which fell back to `code.desktop`).
 - Existing browser/scheme handlers migrated into `xdg.mimeApps.defaultApplications` so enabling mimeApps does not wipe `~/.config/mimeapps.list`.
 
 ## Cisco Packet Tracer (2026-11-09, manual-only 2026-11-23)
@@ -139,11 +139,12 @@
 - Repaint: `dotfiles/gtk-{3,4}.0/gtk.css` named-color overrides; `dotfiles/qtct/void.conf` for qt5ct+qt6ct; `dotfiles/kde/kdeglobals` for Dolphin.
 - Adwaita-dark is structural base only — void CSS/color schemes own the look.
 
-## Full system update (`nix switch`) (2026-11-23)
+## Full system update (`nix switch`) (2026-11-23, updated 2026-12-12)
 
 - **Workflow:** `nix switch` (fish wraps `nix`) → `nix-switch` in `modules/common.nix`: `nix flake update`, `sudo nixos-rebuild switch --flake $NIXOS_FLAKE#$host`, then `flatpak update -y`.
 - **Flake root:** `$NIXOS_FLAKE` or `$HOME/Nixos`. Rebuild only (no lock bump): `nix switch --no-update`.
 - **Dropped:** `xwayland-satellite` 0.8.3 overlay — nixpkgs lock now ships 0.8.3 natively.
+- **Agent rule:** Never run NixOS rebuilds (`nixos-rebuild`, `nix-switch`, `nix build` of system/HM generations) by yourself — leave rebuilding to the user.
 
 ## Torrent client (2026-11-24)
 
