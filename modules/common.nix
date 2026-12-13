@@ -185,6 +185,7 @@
     nerd-fonts.symbols-only
     nerd-fonts.iosevka
     lexend
+    open-sans
   ];
 
   # Load the uinput kernel module
