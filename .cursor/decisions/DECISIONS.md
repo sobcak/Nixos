@@ -211,6 +211,7 @@
 - **Trigger:** Niri shortcut `Mod+Shift+B` → `~/.config/niri/wallpaper.sh rofi` (`dotfiles/niri/wallpaper.sh`, wired in `home.nix`); intentionally kept off Waybar to avoid bar clutter.
 - **Compatibility:** Reads Steam Workshop `project.json` titles (`~/.local/share/Steam/steamapps/workshop/content/431960`), edits `[outputs.<name>]` in mutable `~/.config/we-layerd/config.toml` in-place preserving all `we-gui` `[wallpapers.*]`/`[playlists.*]`/`[profiles.*]` blocks, and applies live via `we-layerd switch --config ...`.
 - **Controls:** Switch focused monitor (or all monitors on multi-output), Random, Open `we-gui`, Pause/Resume (`we-layerd ctl`), Turn Off/On (`systemctl --user stop/start we-layerd.service`, falling back cleanly to `#000000` Void underlay).
+- **Stale user-unit shadow pitfall (2026-12-14):** Running `systemctl --user enable we-layerd.service` resolves the unit to its raw `/nix/store/<hash>-unit-we-layerd.service` path under `~/.config/systemd/user/`, which goes dangling after `nix.gc` (`--delete-older-than 14d`) and shadows the live NixOS-managed `/etc/systemd/user/we-layerd.service` (marking the unit `bad` and breaking `Mod+Shift+B` Turn On). Guarded by `home.activation.cleanStaleWeLayerdUnit` in `home.nix` and `ensure_unit_clean` in `dotfiles/niri/wallpaper.sh`.
 
 ## Cross-device Git tracking policy (2026-12-08)
 

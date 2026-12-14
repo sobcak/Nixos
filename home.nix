@@ -585,6 +585,24 @@ in
       "${config.home.homeDirectory}/.gemini/config/plugins/cursor-workflow"
   '';
 
+  # NixOS services.we-layerd.enable installs & enables the unit in /etc/systemd/user/.
+  # Remove any shadowing ~/.config/systemd/user symlinks pinned to /nix/store paths
+  # (e.g. from `systemctl --user enable`), which go dangling after nix.gc and break start.
+  home.activation.cleanStaleWeLayerdUnit = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    unit_dir="${config.home.homeDirectory}/.config/systemd/user"
+    for link in \
+      "$unit_dir/we-layerd.service" \
+      "$unit_dir/graphical-session.target.wants/we-layerd.service"; do
+      if [ -L "$link" ]; then
+        target="$(${pkgs.coreutils}/bin/readlink "$link" || true)"
+        case "$target" in
+          /nix/store/*) ${pkgs.coreutils}/bin/rm -f "$link" ;;
+          *) [ -e "$link" ] || ${pkgs.coreutils}/bin/rm -f "$link" ;;
+        esac
+      fi
+    done
+  '';
+
   # Zen Browser styling only (never tracks profiles, tabs, or session data).
   # Applies git-tracked user.js (transparency + mod prefs) and seeds zen-themes.json
   # as a writable file on fresh profiles (avoiding EROFS in Zen's Mods UI).

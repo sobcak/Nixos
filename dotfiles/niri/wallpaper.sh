@@ -8,6 +8,38 @@ is_running() {
   systemctl --user is-active --quiet we-layerd.service 2>/dev/null
 }
 
+ensure_unit_clean() {
+  # NixOS services.we-layerd.enable installs & enables the unit under /etc/systemd/user/.
+  # Shadowing symlinks in ~/.config/systemd/user/ pinned directly to /nix/store paths
+  # go dangling after nix.gc and make `systemctl --user start we-layerd.service` fail.
+  local dir="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
+  local f target changed=0
+  for f in "$dir/we-layerd.service" "$dir/graphical-session.target.wants/we-layerd.service"; do
+    if [ -L "$f" ]; then
+      target="$(readlink "$f" || true)"
+      if [ ! -e "$f" ] || [[ "$target" == /nix/store/* ]]; then
+        rm -f "$f"
+        changed=1
+      fi
+    fi
+  done
+  if [ "$changed" -eq 1 ]; then
+    systemctl --user daemon-reload >/dev/null 2>&1 || true
+  fi
+}
+
+start_service() {
+  ensure_unit_clean
+  local err
+  if ! err="$(systemctl --user start we-layerd.service 2>&1)"; then
+    if command -v notify-send >/dev/null 2>&1; then
+      notify-send -u critical "Wallpaper failed to start" "$err"
+    fi
+    printf '%s\n' "$err" >&2
+    return 1
+  fi
+}
+
 is_paused() {
   we-layerd ctl status 2>/dev/null | grep -Eq '^[[:space:]]*paused[[:space:]]*=[[:space:]]*true'
 }
@@ -118,9 +150,12 @@ open(cfg, "w", encoding="utf-8").write(text)
 PY
 
   if is_running; then
-    we-layerd switch --config "$CONFIG" >/dev/null 2>&1 || systemctl --user restart we-layerd.service
+    we-layerd switch --config "$CONFIG" >/dev/null 2>&1 || {
+      ensure_unit_clean
+      systemctl --user restart we-layerd.service
+    }
   else
-    systemctl --user start we-layerd.service
+    start_service
   fi
 }
 
@@ -203,7 +238,7 @@ case "$cmd" in
         systemctl --user stop we-layerd.service
         ;;
       *"Turn On"*)
-        systemctl --user start we-layerd.service
+        start_service
         ;;
     esac
     ;;
@@ -212,7 +247,7 @@ case "$cmd" in
     if is_running; then
       systemctl --user stop we-layerd.service
     else
-      systemctl --user start we-layerd.service
+      start_service
     fi
     ;;
 
