@@ -199,6 +199,10 @@
   # XR glasses user-space driver (udev + systemd --user xr-driver)
   services.xrlinuxdriver.enable = true;
 
+  # Local LLM server (single root partition on all hosts, so default /var/lib/ollama
+  # shares storage with /home; per-host GPU acceleration package lives in hosts/*/default.nix).
+  services.ollama.enable = true;
+
   # Native Wallpaper Engine on Wayland (user unit; needs ~/.config/we-layerd/config.toml)
   services.we-layerd.enable = true;
 

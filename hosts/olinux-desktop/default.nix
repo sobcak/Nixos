@@ -23,6 +23,16 @@
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
 
+  # NVIDIA CUDA acceleration for Ollama (RTX 3090 24 GB VRAM) + flash attention / Q8 KV cache
+  # to keep large 27B–32B models and long context windows comfortably in VRAM.
+  services.ollama = {
+    package = pkgs.ollama-cuda;
+    environmentVariables = {
+      OLLAMA_FLASH_ATTENTION = "1";
+      OLLAMA_KV_CACHE_TYPE = "q8_0";
+    };
+  };
+
   # Keep scene video textures on-GPU (requires unfree CUDA headers; already allowed).
   services.we-layerd.package =
     inputs.we-layerd.packages.${pkgs.stdenv.hostPlatform.system}.default.override {

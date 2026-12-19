@@ -2,6 +2,11 @@
 <interface>
   <object class="GtkMenu" id="menu">
     <child>
+      <object class="GtkMenuItem" id="connect_cz">
+        <property name="label">󰐊  Czech Republic</property>
+      </object>
+    </child>
+    <child>
       <object class="GtkMenuItem" id="countries">
         <property name="label">󰖂  Pick Country (Rofi)</property>
       </object>

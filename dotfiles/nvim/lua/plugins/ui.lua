@@ -3,6 +3,13 @@ return {
   {
     "folke/noice.nvim",
     opts = {
+      lsp = {
+        -- Disable auto-opening signature help popups (e.g. C# overloads burying code in insert mode).
+        -- Manual signature help (<C-k> / gK) falls back to Neovim's built-in handler.
+        signature = {
+          enabled = false,
+        },
+      },
       cmdline = {
         view = "cmdline_popup", -- Force the popup view
         format = {

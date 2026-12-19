@@ -24,6 +24,9 @@
     };
   };
 
+  # Vulkan backend for AMD Radeon 860M iGPU (avoids ROCm closure/override issues).
+  services.ollama.package = pkgs.ollama-vulkan;
+
   services.fprintd.enable = true;
   security.pam.services.greetd.fprintAuth = true;
 

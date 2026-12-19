@@ -143,15 +143,19 @@ case "$cmd" in
 
     if [ "$st" = "Connected" ]; then
       header="Connected · ${server:-$country}${city:+ ($city)}"
-      menu=$'󰖂  Pick Country (search all)\n󰍎  Pick City\n󰒘  Specialty Servers\n󰓛  Disconnect\n󰏤  Pause 15m\n󰐊  Quick Connect (fastest)'
+      menu=$'󰐊  Czech Republic\n󰖂  Pick Country (search all)\n󰍎  Pick City\n󰒘  Specialty Servers\n󰓛  Disconnect\n󰏤  Pause 15m\n󰐊  Quick Connect (fastest)'
     else
       header="Disconnected"
-      menu=$'󰖂  Pick Country (search all)\n󰍎  Pick City\n󰒘  Specialty Servers\n󰐊  Quick Connect (fastest)'
+      menu=$'󰐊  Czech Republic\n󰖂  Pick Country (search all)\n󰍎  Pick City\n󰒘  Specialty Servers\n󰐊  Quick Connect (fastest)'
     fi
 
     choice="$(printf '%s\n' "$menu" | rofi -dmenu -i -p "nordvpn" -mesg "$header")" || exit 0
 
     case "$choice" in
+      *"Czech Republic"*)
+        nordvpn connect Czech_Republic >/dev/null 2>&1 || true
+        signal_waybar
+        ;;
       *"Pick Country"*)
         target="$(pick_country_rofi)"
         [ -n "$target" ] || exit 0

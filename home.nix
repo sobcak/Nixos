@@ -478,7 +478,6 @@ in
       source = ./dotfiles/rofi/themes;
       recursive = true;
     };
-    "nvim".source = ./dotfiles/nvim;
 
     # Void qtct palette (shared by qt5ct + qt6ct)
     "qt5ct/colors/void.conf".source = ./dotfiles/qtct/void.conf;
@@ -619,6 +618,13 @@ in
     ${pkgs.coreutils}/bin/chmod u+w "$settings_file"
   '';
 
+  # Keep Neovim config writable from the NixOS repo (not /nix/store) so
+  # LazyVim's :LazyExtras (lazyvim.json) and :Lazy sync (lazy-lock.json) can persist.
+  home.activation.nvimConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    ${pkgs.coreutils}/bin/mkdir -p "${config.home.homeDirectory}/.config"
+    ${pkgs.coreutils}/bin/ln -sfn "${config.home.homeDirectory}/Nixos/dotfiles/nvim" \
+      "${config.home.homeDirectory}/.config/nvim"
+  '';
   # NixOS services.we-layerd.enable installs & enables the unit in /etc/systemd/user/.
   # Remove any shadowing ~/.config/systemd/user symlinks pinned to /nix/store paths
   # (e.g. from `systemctl --user enable`), which go dangling after nix.gc and break start.

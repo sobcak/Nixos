@@ -108,6 +108,7 @@
     "menu": "on-click-right",
     "menu-file": "~/.config/waybar/nordvpn_menu.xml",
     "menu-actions": {
+      "connect_cz": "~/.config/waybar/nordvpn.sh connect Czech_Republic",
       "countries": "~/.config/waybar/nordvpn.sh countries",
       "connect": "~/.config/waybar/nordvpn.sh connect",
       "disconnect": "~/.config/waybar/nordvpn.sh disconnect",

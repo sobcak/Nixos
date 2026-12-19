@@ -226,6 +226,17 @@
 - **Niri (`dotfiles/niri/config.kdl`, git-tracked via `xdg.configFile."niri/config.kdl"`):** Added `window-rule` matching `app-id=r#"^(startup-)?kitty$"#` (covers both normal `kitty` and `startup-kitty`) with `draw-border-with-background false` and `background-effect { blur true }` — identical compositor blur pipeline to Zen Browser.
 - **Zen sync (`dotfiles/zen/user.js`):** Added `mod.sameerasw_zen_light_tint = "2"` so Zen's `.browserStack > browser` stays strictly `transparent` across devices without adding an extra `0.1` tint over `0.35`.
 
+## Neovim writable config symlink (2026-12-16)
+
+- **Root cause:** `xdg.configFile."nvim".source = ./dotfiles/nvim;` symlinked `~/.config/nvim` into the read-only `/nix/store`. LazyVim's `LazyVim.json.save()` calls `io.open(path, "w")` and silently ignores `EROFS`, causing `:LazyExtras` toggles to revert immediately and `:Lazy sync` to fail persisting `lazy-lock.json`.
+- **Fix:** Replaced `xdg.configFile."nvim"` in `home.nix` with `home.activation.nvimConfig` linking `~/.config/nvim` directly to `${config.home.homeDirectory}/Nixos/dotfiles/nvim` (same writable repo-symlink pattern as `antigravityCursorWorkflow`). Keeps `lazyvim.json` and `lazy-lock.json` both writable at runtime and git-tracked across devices.
+
+## Ollama local LLM service (2026-12-17)
+
+- **Shared config (`modules/common.nix`):** `services.ollama.enable = true` (also installs the `ollama` CLI in `environment.systemPackages`).
+- **Storage:** Kept default `/var/lib/ollama` (`modelsDir = /var/lib/ollama/models`) — neither `olinux` nor `olinux-desktop` has a split `/` vs `/home` partition (both use a single LUKS ext4 `/` + `/boot`), so `/var/lib/ollama` shares the full disk with `/home` while respecting `services.ollama`'s `DynamicUser` + `ProtectHome = true` sandbox.
+- **Per-host acceleration:** `services.ollama.acceleration` is removed in this nixpkgs; set `services.ollama.package` per host instead — `pkgs.ollama-vulkan` on `olinux` (AMD Radeon 860M iGPU) and `pkgs.ollama-cuda` on `olinux-desktop` (RTX 3090 24 GB VRAM) with `OLLAMA_FLASH_ATTENTION = "1"` and `OLLAMA_KV_CACHE_TYPE = "q8_0"`.
+
 ## Claude Development System & Cursor Removal (2026-12-18)
 
 - **Removed Cursor:** Dropped `code-cursor` from `home.nix`, deleted `dotfiles/cursor/` and `~/Nixos/.cursor/` (local `~/.cursor` and `~/.config/Cursor` on disk left untouched).
