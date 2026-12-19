@@ -1,25 +1,21 @@
 #!/usr/bin/env node
-// Append a project decision or general behaviour to the appropriate memory file.
+// Append a project decision or general behaviour to the shared AI memory files.
 
 import fs from "node:fs";
 import path from "node:path";
 
-const GENERAL_FILE = "/home/oliver/Nixos/dotfiles/cursor/general-behaviors.md";
+const GENERAL_FILE = "/home/oliver/Nixos/dotfiles/ai/general-behaviors.md";
 
-function ensureProjectCursor(projectRoot) {
-  const decisionsDir = path.join(projectRoot, ".cursor", "decisions");
-  const rulesDir = path.join(projectRoot, ".cursor", "rules");
-  const skillsDir = path.join(projectRoot, ".cursor", "skills");
-  fs.mkdirSync(decisionsDir, { recursive: true });
-  fs.mkdirSync(rulesDir, { recursive: true });
-  fs.mkdirSync(skillsDir, { recursive: true });
+function ensureProjectAi(projectRoot) {
+  const aiDir = path.join(projectRoot, ".ai");
+  fs.mkdirSync(aiDir, { recursive: true });
 
-  const decisionsFile = path.join(decisionsDir, "DECISIONS.md");
+  const decisionsFile = path.join(aiDir, "DECISIONS.md");
   if (!fs.existsSync(decisionsFile)) {
     fs.writeFileSync(
       decisionsFile,
       `# Project Decisions: ${path.basename(projectRoot)}\n\n` +
-        `> Auto-maintained. Project-specific decisions live here; general behaviours live in \`/home/oliver/Nixos/dotfiles/cursor/general-behaviors.md\`.\n\n` +
+        `> Auto-maintained. Project-specific decisions live here; general behaviours live in \`${GENERAL_FILE}\`.\n\n` +
         `## Stack & Environment\n` +
         `- **Project Root**: \`${projectRoot}\`\n\n` +
         `## Commands (Build / Run / Verify)\n\n` +
@@ -29,29 +25,15 @@ function ensureProjectCursor(projectRoot) {
     );
   }
 
-  const ruleFile = path.join(rulesDir, "project-decisions.mdc");
-  if (!fs.existsSync(ruleFile)) {
-    fs.writeFileSync(
-      ruleFile,
-      `---\n` +
-        `description: Project-specific decisions and adaptive memory for this repository\n` +
-        `alwaysApply: true\n` +
-        `---\n\n` +
-        `# Project Decisions & Workflow Memory\n\n` +
-        `1. Read \`.cursor/decisions/DECISIONS.md\` before searching the codebase.\n` +
-        `2. Record new project-specific decisions in \`.cursor/decisions/DECISIONS.md\`.\n` +
-        `3. Record new cross-project behaviors in \`/home/oliver/Nixos/dotfiles/cursor/general-behaviors.md\`.\n`,
-      "utf8"
-    );
-  }
+  const pointerText =
+    `Read \`.ai/DECISIONS.md\` before exploring or changing code.\n` +
+    `Follow \`${GENERAL_FILE}\` for cross-project habits.\n`;
 
-  const geminiFile = path.join(projectRoot, "GEMINI.md");
-  if (!fs.existsSync(geminiFile)) {
-    fs.writeFileSync(
-      geminiFile,
-      "Read `.cursor/decisions/DECISIONS.md` before exploring or changing code.\nFollow `/home/oliver/Nixos/dotfiles/cursor/general-behaviors.md` for cross-project habits.\n",
-      "utf8"
-    );
+  for (const pointerName of ["GEMINI.md", "CLAUDE.md"]) {
+    const pointerFile = path.join(projectRoot, pointerName);
+    if (!fs.existsSync(pointerFile)) {
+      fs.writeFileSync(pointerFile, pointerText, "utf8");
+    }
   }
 
   return decisionsFile;
@@ -84,13 +66,13 @@ const line = `- \`${today}\`: ${text}\n`;
 if (isGeneral) {
   const existing = fs.existsSync(GENERAL_FILE)
     ? fs.readFileSync(GENERAL_FILE, "utf8")
-    : "# General Behaviours\n\n## 5. Learned General Behaviours Log\n";
+    : "# General AI Agent Behaviours\n\n## Learned General Behaviours Log\n";
   fs.writeFileSync(GENERAL_FILE, existing.trimEnd() + "\n" + line, "utf8");
   console.log(`Updated ${GENERAL_FILE}`);
 }
 
 if (projectPath) {
-  const decisionsFile = ensureProjectCursor(projectPath);
+  const decisionsFile = ensureProjectAi(projectPath);
   const existing = fs.readFileSync(decisionsFile, "utf8");
   fs.writeFileSync(decisionsFile, existing.trimEnd() + "\n" + line, "utf8");
   console.log(`Updated ${decisionsFile}`);

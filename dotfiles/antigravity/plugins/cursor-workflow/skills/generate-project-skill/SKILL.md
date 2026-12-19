@@ -16,9 +16,9 @@ Never write project-only skills to the global plugin skill directory.
 ## Workflow
 
 1. **Determine `<project-root>`**:
-   - Use the active repository root (where `.git` or `.cursor/decisions/DECISIONS.md` lives, or the workspace folder).
+   - Use the active repository root (where `.git` or `.ai/DECISIONS.md` lives, or the workspace folder).
 2. **Gather project context cheaply**:
-   - Read `<project-root>/.cursor/decisions/DECISIONS.md` if it exists (create it if missing).
+   - Read `<project-root>/.ai/DECISIONS.md` if it exists (create it if missing).
    - Check key files only as needed to ground exact paths and commands.
 3. **Parse request and write project skill**:
    - Scaffold with:
@@ -27,4 +27,4 @@ Never write project-only skills to the global plugin skill directory.
      ```
    - Or write `<project-root>/.agents/skills/<skill-name>/SKILL.md` directly.
 4. **Record in project decisions**:
-   - Ensure `<project-root>/.cursor/decisions/DECISIONS.md` logs the new project skill and when to use it.
+   - Ensure `<project-root>/.ai/DECISIONS.md` logs the new project skill and when to use it.

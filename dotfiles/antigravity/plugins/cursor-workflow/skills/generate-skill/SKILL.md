@@ -50,4 +50,4 @@ Creates or updates a global Antigravity skill in `/home/oliver/Nixos/dotfiles/an
    - <Key constraints parsed from string + relevant rules from general-behaviors.md>
    ```
 3. **Log adaptation**:
-   Append a one-line note under `## 5. Learned General Behaviours Log` in `/home/oliver/Nixos/dotfiles/cursor/general-behaviors.md`.
+   Append a one-line note under `## Learned General Behaviours Log` in `/home/oliver/Nixos/dotfiles/ai/general-behaviors.md`.

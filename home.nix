@@ -84,7 +84,7 @@ in
     nodejs
     dotnet-sdk_10
 
-    code-cursor
+    claude-code
     go
     zip
     openssl
@@ -99,6 +99,7 @@ in
     atuin
     lazygit
     jq
+    godot
 
     killall
     signal-desktop
@@ -107,6 +108,7 @@ in
     (google-antigravity.override {
       browserPkg = pkgs.brave;
     })
+    inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop-fhs
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.grok-bot.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.sonora.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -119,6 +121,7 @@ in
     OLLAMA_MODELS = "${config.home.homeDirectory}/.ollama_models";
     PYTHON_KEYRING_BACKEND = "keyring.backends.null.Keyring";
     _JAVA_AWT_WM_NONREPARENTING = "1";
+    BROWSER = "zen";
   };
 
   home.sessionPath = [
@@ -164,7 +167,7 @@ in
     gtk-theme = "Adwaita-dark";
   };
 
-  # Microsoft VS Code = Cursor minus AI (.NET via C# Dev Kit).
+  # Microsoft VS Code (.NET via C# Dev Kit + vscode-neovim).
   # vscode-fhs fixes NixOS ICU/debugger breakage with the C# extensions.
   programs.vscode = {
     enable = true;
@@ -194,7 +197,7 @@ in
           }
         ];
 
-        # Same vscode-neovim entry as Cursor (LazyVim vscode extra)
+        # vscode-neovim (LazyVim vscode extra)
         "vscode-neovim.neovimExecutablePaths.linux" =
           "${pkgs.neovim}/bin/nvim";
         "vscode-neovim.neovimInitVimPaths.linux" =
@@ -203,13 +206,13 @@ in
           "asvetliakov.vscode-neovim" = 1;
         };
         "vscode-neovim.statusLineItems" = [ ];
-        # Omit "l" so Ctrl+L stays editor Select Line (no Cursor Chat here)
+        # Omit "l" so Ctrl+L stays editor Select Line
         "vscode-neovim.ctrlKeysForNormalMode" = [
           "a" "b" "c" "d" "e" "f" "h" "i" "j" "k" "m" "o" "r" "t" "u" "v"
           "w" "x" "y" "z" "/" "]" "right" "left" "up" "down" "backspace" "delete"
         ];
 
-        # Match Cursor: avoid indexing Steam/ISO/nix result via symlink follow
+        # Avoid indexing Steam/ISO/nix result via symlink follow
         "search.followSymlinks" = false;
         "files.watcherExclude" = {
           "**/.git/objects/**" = true;
@@ -405,8 +408,8 @@ in
       "x-scheme-handler/http" = [ "zen.desktop" ];
       "x-scheme-handler/https" = [ "zen.desktop" ];
       "x-scheme-handler/chrome" = [ "zen.desktop" ];
-      "x-scheme-handler/about" = [ "brave-browser.desktop" ];
-      "x-scheme-handler/unknown" = [ "brave-browser.desktop" ];
+      "x-scheme-handler/about" = [ "zen.desktop" ];
+      "x-scheme-handler/unknown" = [ "zen.desktop" ];
       "x-scheme-handler/discord" = [ "legcord.desktop" ];
       "x-scheme-handler/jetbrains" = [ "jetbrains-toolbox.desktop" ];
       "x-scheme-handler/cider" = [ "cider.desktop" ];
@@ -581,8 +584,39 @@ in
   # Keep Antigravity customizations writable from the NixOS repo, not /nix/store.
   home.activation.antigravityCursorWorkflow = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     mkdir -p "${config.home.homeDirectory}/.gemini/config/plugins"
-    ln -sfn "/home/oliver/Nixos/dotfiles/antigravity/plugins/cursor-workflow" \
+    ln -sfn "${config.home.homeDirectory}/Nixos/dotfiles/antigravity/plugins/cursor-workflow" \
       "${config.home.homeDirectory}/.gemini/config/plugins/cursor-workflow"
+  '';
+
+  # Keep Claude Code customizations writable from the NixOS repo, not /nix/store.
+  home.activation.claudeCodeWorkflow = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    claude_dir="${config.home.homeDirectory}/.claude"
+    repo_claude="${config.home.homeDirectory}/Nixos/dotfiles/claude"
+    ${pkgs.coreutils}/bin/mkdir -p "$claude_dir"
+    for entry in CLAUDE.md rules skills agents hooks; do
+      if [ -e "$repo_claude/$entry" ]; then
+        if [ -d "$claude_dir/$entry" ] && [ ! -L "$claude_dir/$entry" ]; then
+          ${pkgs.coreutils}/bin/rm -rf "$claude_dir/$entry"
+        fi
+        ${pkgs.coreutils}/bin/ln -sfn "$repo_claude/$entry" "$claude_dir/$entry"
+      fi
+    done
+
+    # Merge repo defaults (attribution + PreToolUse shell guard) into writable settings.json
+    # so Claude Code can still persist user preferences without EROFS.
+    settings_file="$claude_dir/settings.json"
+    if [ -f "$settings_file" ] && [ ! -L "$settings_file" ]; then
+      tmp_file="$(${pkgs.coreutils}/bin/mktemp)"
+      if ${pkgs.jq}/bin/jq -s '.[0] * .[1]' "$settings_file" "$repo_claude/settings.json" > "$tmp_file"; then
+        ${pkgs.coreutils}/bin/mv "$tmp_file" "$settings_file"
+      else
+        ${pkgs.coreutils}/bin/rm -f "$tmp_file"
+      fi
+    else
+      ${pkgs.coreutils}/bin/rm -f "$settings_file"
+      ${pkgs.coreutils}/bin/cp "$repo_claude/settings.json" "$settings_file"
+    fi
+    ${pkgs.coreutils}/bin/chmod u+w "$settings_file"
   '';
 
   # NixOS services.we-layerd.enable installs & enables the unit in /etc/systemd/user/.

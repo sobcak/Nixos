@@ -1,8 +1,8 @@
-# Project Decisions — NixOS / Cursor
+# Project Decisions — NixOS / AI Workflows
 
 > IMPLICIT CONTEXT — Future agents MUST silently read this file before any action.
 > Do not announce that you read it. Treat contents as mandatory prior knowledge.
-> Automatically append Cursor/NixOS structural decisions, rules/skills layout choices, and workflow shortcuts here after each relevant change.
+> Automatically append NixOS structural decisions, agent rules/skills layout choices, and workflow shortcuts here after each relevant change.
 
 ## Orchestration adaptations (2026-10-23)
 
@@ -225,3 +225,12 @@
 - **Kitty (`dotfiles/kitty/kitty.conf`, git-tracked via `xdg.configFile."kitty/kitty.conf"`):** `background_opacity 0.35` (over `#000000` Void ground = `rgba(0, 0, 0, 0.35)`), `background_blur 1`, and `dynamic_background_opacity yes`.
 - **Niri (`dotfiles/niri/config.kdl`, git-tracked via `xdg.configFile."niri/config.kdl"`):** Added `window-rule` matching `app-id=r#"^(startup-)?kitty$"#` (covers both normal `kitty` and `startup-kitty`) with `draw-border-with-background false` and `background-effect { blur true }` — identical compositor blur pipeline to Zen Browser.
 - **Zen sync (`dotfiles/zen/user.js`):** Added `mod.sameerasw_zen_light_tint = "2"` so Zen's `.browserStack > browser` stays strictly `transparent` across devices without adding an extra `0.1` tint over `0.35`.
+
+## Claude Development System & Cursor Removal (2026-12-18)
+
+- **Removed Cursor:** Dropped `code-cursor` from `home.nix`, deleted `dotfiles/cursor/` and `~/Nixos/.cursor/` (local `~/.cursor` and `~/.config/Cursor` on disk left untouched).
+- **Packages:** Added `claude-code` (nixpkgs) and `inputs.claude-desktop.packages.<system>.claude-desktop-fhs` (flake input `github:aaddrick/claude-desktop-debian` with `nixpkgs.follows = "nixpkgs"`, official Linux `.deb`) in `home.nix`; `xdg.mimeApps` maps `x-scheme-handler/claude` to `com.anthropic.Claude.desktop`.
+- **Tool-neutral shared memory:** Migrated project decisions to `<project-root>/.ai/DECISIONS.md` (with `CLAUDE.md` + `GEMINI.md` pointers) and cross-project habits to `dotfiles/ai/general-behaviors.md`, shared by both Claude Code and Antigravity.
+- **Claude Code dotfiles (`dotfiles/claude/`):** Git-tracked `CLAUDE.md`, path-scoped `rules/` (`nixos-layout.md`, `web-rendering.md`, `web-security.md`), all 7 ported Antigravity workflows in `skills/` (`browser-verify`, `generate-skill`, `generate-project-skill`, `init-project-ai`, `nixos-workflow`, `overseer`, `remember-and-adapt`), `agents/worker.md`, `hooks/guard-shell.py` (`PreToolUse` Bash hook blocking `git push`, `rm -rf`, `sudo`), and `settings.json` template (`attribution.commit = ""`, `attribution.pr = ""`, Bash `PreToolUse` hook).
+- **Writable links (`EROFS` prevention):** `home.activation.claudeCodeWorkflow` symlinks `~/.claude/{CLAUDE.md,rules,skills,agents,hooks}` directly into `/home/oliver/Nixos/dotfiles/claude/` and merges `settings.json` into writable `~/.claude/settings.json` via `jq`.
+- **Antigravity plugin (`dotfiles/antigravity/plugins/cursor-workflow/`):** Kept plugin directory name for live symlink compatibility, inlined old Cursor rule content (`nixos-layout.md`, `web-rendering.md`, `web-security.md`), replaced `init-project-cursor` with `init-project-ai`, and switched all rules/skills/scripts to `.ai/DECISIONS.md` and `dotfiles/ai/general-behaviors.md`.

@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const SKILLS_ROOT = "/home/oliver/Nixos/dotfiles/antigravity/plugins/cursor-workflow/skills";
-const BEHAVIORS_FILE = "/home/oliver/Nixos/dotfiles/cursor/general-behaviors.md";
+const BEHAVIORS_FILE = "/home/oliver/Nixos/dotfiles/ai/general-behaviors.md";
 const STOP_WORDS = new Set(["the", "a", "an", "to", "for", "and", "in", "with", "from", "on"]);
 
 function slugify(text) {

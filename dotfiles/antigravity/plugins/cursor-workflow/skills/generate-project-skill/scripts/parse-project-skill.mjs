@@ -95,7 +95,7 @@ ${stepsMd}
 
 fs.writeFileSync(skillFile, content, "utf8");
 
-const decisionsDir = path.join(projectRoot, ".cursor", "decisions");
+const decisionsDir = path.join(projectRoot, ".ai");
 fs.mkdirSync(decisionsDir, { recursive: true });
 const decisionsFile = path.join(decisionsDir, "DECISIONS.md");
 const today = new Date().toISOString().slice(0, 10);

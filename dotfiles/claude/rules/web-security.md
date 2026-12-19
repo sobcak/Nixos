@@ -1,7 +1,23 @@
 ---
-description: Browser/web security boundaries — DOM sinks, CSP, cookies, postMessage, authz for web apps
-globs: ["**/*.{ts,tsx,js,jsx,mjs,cjs,vue,svelte,astro,html}", "**/middleware.{ts,js}", "**/server/**/*.{ts,js}", "**/app/api/**/*.{ts,js}", "**/pages/api/**/*.{ts,js}"]
-alwaysApply: false
+paths:
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "**/*.js"
+  - "**/*.jsx"
+  - "**/*.mjs"
+  - "**/*.cjs"
+  - "**/*.vue"
+  - "**/*.svelte"
+  - "**/*.astro"
+  - "**/*.html"
+  - "**/middleware.ts"
+  - "**/middleware.js"
+  - "**/server/**/*.ts"
+  - "**/server/**/*.js"
+  - "**/app/api/**/*.ts"
+  - "**/app/api/**/*.js"
+  - "**/pages/api/**/*.ts"
+  - "**/pages/api/**/*.js"
 ---
 
 # Web Security Boundaries
@@ -11,11 +27,11 @@ Preventative browser + request-boundary hygiene. Server authz still required —
 ## Dangerous DOM sinks
 - Prefer `textContent` / element creation / Sanitizer `setHTML` over `innerHTML`/`outerHTML`/`document.write` with untrusted data.
 - Grep sinks: `innerHTML`, `outerHTML`, `document.write`, `eval`, string-`setTimeout`/`setInterval`, dynamic `script.src`.
-- Trusted Types (`require-trusted-types-for 'script'`): report-only → named policy → enforce; needs framework/widget cooperation.
+- Trusted Types (`require-trusted-types-for 'script'`): report-only -> named policy -> enforce; needs framework/widget cooperation.
 
 ## Headers — phase discipline
-- Retrofit: Phase 1 hygiene → report-only discovery → enforce. Greenfield: enforce + reporting from day one.
-- CSP core: nonce/`strict-dynamic` (or hashes for static HTML) + `base-uri 'none'` + `report-to`. Avoid host allowlists (`script-src https://cdn…`) — bypassable via redirects/JSONP.
+- Retrofit: Phase 1 hygiene -> report-only discovery -> enforce. Greenfield: enforce + reporting from day one.
+- CSP core: nonce/`strict-dynamic` (or hashes for static HTML) + `base-uri 'none'` + `report-to`. Avoid host allowlists (`script-src https://cdn...`) — bypassable via redirects/JSONP.
 - Clickjacking: `frame-ancestors 'self'` (and/or `X-Frame-Options: SAMEORIGIN`).
 - Companions (low breakage): HSTS (ramp `max-age`), `X-Content-Type-Options: nosniff`, Referrer-Policy, Permissions-Policy, SRI for static third-party, Clear-Site-Data on logout.
 - HSTS misconfig with long `max-age` can lock out a broken HTTPS deploy — start short, then raise.

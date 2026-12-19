@@ -1,6 +1,6 @@
 {
   "name": "cursor-workflow",
-  "displayName": "Cursor Workflow",
-  "version": "1.0.0",
-  "description": "Cursor workflow port for Antigravity: rules, decisions, and reusable skills."
+  "displayName": "Dev Workflow",
+  "version": "2.0.0",
+  "description": "Shared development workflow for Antigravity: rules, .ai decisions, and reusable skills synced with Claude Code."
 }
