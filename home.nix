@@ -58,6 +58,7 @@ in
     mapscii
     unzip
     ripgrep
+    git-fire
     alacritty
     asciiquarium
     ranger
