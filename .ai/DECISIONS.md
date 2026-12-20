@@ -236,6 +236,7 @@
 - **Shared config (`modules/common.nix`):** `services.ollama.enable = true` (also installs the `ollama` CLI in `environment.systemPackages`).
 - **Storage:** Kept default `/var/lib/ollama` (`modelsDir = /var/lib/ollama/models`) — neither `olinux` nor `olinux-desktop` has a split `/` vs `/home` partition (both use a single LUKS ext4 `/` + `/boot`), so `/var/lib/ollama` shares the full disk with `/home` while respecting `services.ollama`'s `DynamicUser` + `ProtectHome = true` sandbox.
 - **Per-host acceleration:** `services.ollama.acceleration` is removed in this nixpkgs; set `services.ollama.package` per host instead — `pkgs.ollama-vulkan` on `olinux` (AMD Radeon 860M iGPU) and `pkgs.ollama-cuda` on `olinux-desktop` (RTX 3090 24 GB VRAM) with `OLLAMA_FLASH_ATTENTION = "1"` and `OLLAMA_KV_CACHE_TYPE = "q8_0"`.
+- **CUDA binary cache (`modules/common.nix`):** Added `https://cache.nixos-cuda.org` (`cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=`) to `nix.settings` because `cache.nixos.org` never caches unfree CUDA packages (`ollama-cuda`, `cudaPackages`).
 
 ## Claude Development System & Cursor Removal (2026-12-18)
 
